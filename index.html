@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Salud Sin Espera: prototipo web para facilitar la solicitud de citas médicas en El Pital, Huila.">
+  <title>Salud Sin Espera | Citas médicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Salud Sin Espera, inicio">
+      <span class="brand-mark">+</span>
+      <span>Salud <strong>Sin Espera</strong></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="mainNav" class="main-nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#como-funciona">¿Cómo funciona?</a>
+      <a class="nav-cta" href="#solicitar">Solicitar cita</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">ATENCIÓN MÁS CERCA DE TI</span>
+        <h1>Tu salud no tiene que <span>esperar.</span></h1>
+        <p>Una alternativa sencilla para consultar información y solicitar citas médicas en El Pital, Huila, sin desplazamientos innecesarios.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#solicitar">Solicitar una cita</a>
+          <a class="button secondary" href="#como-funciona">Conocer cómo funciona</a>
+        </div>
+        <p class="small-note">Prototipo académico demostrativo. No sustituye los canales oficiales de una IPS.</p>
+      </div>
+      <div class="hero-art" aria-label="Ilustración de atención en salud">
+        <div class="art-circle"></div>
+        <div class="medical-card">
+          <div class="medical-icon">+</div>
+          <h3>Atención en salud</h3>
+          <p>Más fácil, clara y accesible.</p>
+          <div class="mini-line"></div><div class="mini-line short"></div>
+          <span class="status">● Servicio informativo</span>
+        </div>
+        <div class="floating-cross">+</div>
+      </div>
+    </section>
+
+    <section class="section intro" id="servicios">
+      <div class="section-heading">
+        <span class="eyebrow">NUESTRA PROPUESTA</span>
+        <h2>Facilitamos el acceso a la información médica</h2>
+        <p>Salud Sin Espera busca apoyar a los habitantes del municipio, especialmente a quienes viven en zonas rurales y tienen dificultades para llegar al casco urbano.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-icon">▦</div>
+          <h3>Solicitud de citas</h3>
+          <p>Registra una solicitud de cita de manera sencilla desde un formulario de demostración.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">◷</div>
+          <h3>Información clara</h3>
+          <p>Consulta orientación general sobre el proceso de solicitud y los servicios disponibles.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">⌖</div>
+          <h3>Acceso para la comunidad</h3>
+          <p>Una propuesta pensada para reducir desplazamientos y acercar la información a la población.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-section" id="como-funciona">
+      <div class="section-heading">
+        <span class="eyebrow">PASO A PASO</span>
+        <h2>¿Cómo funciona?</h2>
+        <p>El proceso propuesto es simple y orienta al usuario durante la solicitud.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span>1</span><h3>Completa tus datos</h3><p>Ingresa la información solicitada en el formulario.</p></div>
+        <div class="step"><span>2</span><h3>Elige el servicio</h3><p>Selecciona el tipo de atención que necesitas.</p></div>
+        <div class="step"><span>3</span><h3>Envía la solicitud</h3><p>Revisa los datos y envía la solicitud de demostración.</p></div>
+      </div>
+    </section>
+
+    <section class="section appointment-section" id="solicitar">
+      <div class="appointment-copy">
+        <span class="eyebrow">ESTAMOS PARA AYUDARTE</span>
+        <h2>Solicita tu cita médica</h2>
+        <p>Completa los siguientes campos para probar el formulario. Esta versión es demostrativa: no envía información a una institución médica ni confirma una cita real.</p>
+        <div class="notice"><strong>Importante:</strong> En una versión productiva, la solicitud deberá conectarse a un sistema seguro y ser confirmada por el prestador de salud.</div>
+      </div>
+      <form id="appointmentForm" class="appointment-form">
+        <label for="fullName">Nombre completo</label>
+        <input id="fullName" name="fullName" type="text" placeholder="Escribe tu nombre" required>
+        <label for="document">Documento de identidad</label>
+        <input id="document" name="document" type="text" inputmode="numeric" placeholder="Número de documento" required>
+        <label for="phone">Teléfono de contacto</label>
+        <input id="phone" name="phone" type="tel" placeholder="Tu número de teléfono" required>
+        <label for="service">Servicio requerido</label>
+        <select id="service" name="service" required>
+          <option value="">Selecciona un servicio</option>
+          <option>Medicina general</option>
+          <option>Odontología</option>
+          <option>Enfermería</option>
+          <option>Control médico</option>
+          <option>Otro</option>
+        </select>
+        <label for="preferredDate">Fecha de preferencia</label>
+        <input id="preferredDate" name="preferredDate" type="date" required>
+        <button class="button primary submit-button" type="submit">Enviar solicitud de prueba</button>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">+</span><span>Salud <strong>Sin Espera</strong></span></a>
+    <p>Proyecto académico · El Pital, Huila, Colombia</p>
+    <p class="footer-small">Prototipo demostrativo. No recopila ni transmite datos personales.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
